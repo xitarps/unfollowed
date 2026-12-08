@@ -1,0 +1,14 @@
+# Loaded automatically by `docker compose` on top of docker-compose.yml.
+#
+# Docker publishes ports through its own iptables rules, which bypass ufw, so
+# "3000:3000" in docker-compose.yml exposes Rails over plain HTTP to the whole
+# internet (skipping Caddy and FORCE_SSL). Bind it to localhost instead.
+# Caddy still reaches web:3000 over the internal Compose network, and
+# http://localhost:3000 keeps working in development.
+#
+# `!override` replaces the base `ports` list instead of appending to it
+# (requires Docker Compose v2.24 or newer).
+services:
+  web:
+    ports: !override
+      - "127.0.0.1:3000:3000"
